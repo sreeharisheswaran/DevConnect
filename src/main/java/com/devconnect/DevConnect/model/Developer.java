@@ -36,7 +36,8 @@ public class Developer {
     private String phoneNumber;
 
     @Column(name = "bio",
-            nullable = false)
+            nullable = false,
+            length = 2000)
     private String bio;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -141,6 +142,10 @@ public class Developer {
         this.skills.addAll(skills);
     }
 
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills;
+    }
+
     public void addSkill(Skill skill) {
         if(this.skills == null) {
             this.skills = new ArrayList<>();
@@ -202,6 +207,6 @@ public class Developer {
     }
 
     public int getActiveProjectCount() {
-        return projectsOwned.size();
+        return projectsOwned == null ? 0 : projectsOwned.size();
     }
 }

@@ -39,6 +39,7 @@ public class DeveloperResponseDTO {
             response.skills = developer.getSkills()
                     .stream()
                     .map(skill -> skill.getName())
+                    .distinct()
                     .sorted()
                     .collect(Collectors.toList());
         } else {
